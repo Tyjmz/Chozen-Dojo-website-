@@ -14,6 +14,8 @@ h1,h2,h3,blockquote{text-wrap:balance}p,dd,figcaption{text-wrap:pretty}
 @media (max-width:420px){.brand{gap:9px!important}.brand img{width:50px!important;height:50px!important}.brand span{font-size:16px!important}}
 @media (max-width:640px){.prog img{flex:1 1 100%!important}}
 .prog h3 a{display:inline-block;padding:8px 0}
+.who{min-height:3em}@media (max-width:760px){.who{min-height:0}}
+@media (max-width:640px){footer nav{display:grid!important;grid-template-columns:1fr 1fr;column-gap:24px}}
 .wk{border-top:2px solid #0b0b0c}.wk:last-of-type{border-bottom:2px solid #0b0b0c}
 .wk summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;font-stretch:108%;font-size:22px;line-height:1.2;display:flex;justify-content:space-between;gap:16px}
 .wk summary::after{content:"Show";font-weight:600;font-stretch:100%;font-size:16px;text-decoration:underline;text-underline-offset:4px}
