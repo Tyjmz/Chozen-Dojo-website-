@@ -9,6 +9,7 @@ Open `index.html` in a browser to view it. There is nothing to install or build.
 - `index.html`: the homepage
 - `kids-karate.html` and `kids.js`: the kids karate page and its class picker
 - `jiu-jitsu.html` and `jiu-jitsu.js`: the Jiu Jitsu page and its class picker
+- `krav-maga.html` and `krav-maga.js`: the Krav Maga page and its class picker
 - `site.css`: shared styles
 - `kick.js`: the opening animation that ends as the logo
 - `schedule.js`: the class picker, including class names and times
