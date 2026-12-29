@@ -34,6 +34,7 @@ list.append(...times.map((t) => { const on = state.cls === name && state.time ==
 row.append(h, list); return row;
 }));
 document.querySelectorAll('[data-choice]').forEach((e) => { e.textContent = state.cls + ', ' + state.time.replace(/ /g, '\u00a0'); });
+document.querySelector('[data-class]').value = state.cls + ', ' + state.time;
 $('sent').hidden = !state.sent; $('request').hidden = state.sent;
 }
 $('request').addEventListener('submit', (e) => { e.preventDefault(); state.sent = true; render(); });

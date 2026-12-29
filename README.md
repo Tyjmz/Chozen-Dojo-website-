@@ -10,9 +10,11 @@ Open `index.html` in a browser to view it. There is nothing to install or build.
 - `kids-karate.html` and `kids.js`: the kids karate page and its class picker
 - `jiu-jitsu.html` and `jiu-jitsu.js`: the Jiu Jitsu page and its class picker
 - `krav-maga.html` and `krav-maga.js`: the Krav Maga page and its class picker
+- `about.html`: Danny’s story and the team (instructor details still needed)
+- `contact.html` and `contact.js`: address, hours and a message form
 - `site.css`: shared styles
 - `kick.js`: the opening animation that ends as the logo
 - `schedule.js`: the class picker, including class names and times
 - `images/`: the school's photos and logo
 
-The page asks search engines not to list it (`noindex`). Remove that line from `index.html` before using it as a real site.
+Every page asks search engines not to list it (`noindex`). Before launch, remove that line from each page, connect the forms, add canonical links and a sitemap, and check the business details in the `ld+json` blocks.

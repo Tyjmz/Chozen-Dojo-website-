@@ -22,6 +22,7 @@ box.append(make('h3', 'margin: 0; font-weight: 800; font-stretch: 112%; font-siz
 return box;
 }));
 document.querySelectorAll('[data-choice]').forEach((e) => { e.textContent = state.cls + ', ' + state.time.replace(/ /g, '\u00a0'); });
+document.querySelector('[data-class]').value = state.cls + ', ' + state.time;
 $('sent').hidden = !state.sent; $('request').hidden = state.sent;
 }
 $('request').addEventListener('submit', (e) => { e.preventDefault(); state.sent = true; render(); });
