@@ -2,4 +2,14 @@ body{margin:0;background:#fff}
 a{color:#0b0b0c}a:hover{color:#0b5c97}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #0b0b0c;outline-offset:3px}
 summary::-webkit-details-marker{display:none}
+.wk{border-top:2px solid #0b0b0c}.wk:last-of-type{border-bottom:2px solid #0b0b0c}
+.wk summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;font-stretch:108%;font-size:22px;line-height:1.2;display:flex;justify-content:space-between;gap:16px}
+.wk summary::after{content:"Show";font-weight:600;font-stretch:100%;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.wk[open] summary::after{content:"Hide"}
+.wk table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 26px;font-size:16px;line-height:1.35}
+.wk th,.wk td{text-align:left;vertical-align:top;padding:11px 12px 11px 0;font-weight:400}
+.wk thead th{font-weight:700;border-bottom:1px solid #0b0b0c}.wk thead th:first-child{width:27%}
+.wk tbody th{font-weight:700}.wk tbody th span{display:block;font-weight:400;font-size:15px;color:#4b4f54}
+.wk tbody tr+tr{border-top:1px solid #cfd3d7}
+@media (max-width:760px){.wk table,.wk tbody{display:block}.wk thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wk tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;padding:14px 0}.wk tbody th{grid-column:1/-1;padding:0}.wk td{padding:0}.wk td.no{display:none}.wk td::before{content:attr(data-day);display:block;font-weight:700;font-size:14px;color:#0b5c97}}
 [hidden]{display:none!important}
