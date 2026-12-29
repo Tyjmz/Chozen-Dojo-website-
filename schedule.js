@@ -11,7 +11,7 @@ adult: [kar, bjjA, ['Adult Krav Maga', 'Mon 7:00 pm', 'Tue 9:00 am', 'Tue 7:00 p
 senior: [['Senior Krav Maga', 'Wed 9:00 am', 'Fri 9:00 am']]
 };
 const L = [['tiny', 'Ages 3 to 6'], ['kid', 'Ages 7 to 11'], ['teen', 'Teens'], ['adult', 'Adults'], ['senior', 'Seniors']];
-const state = { age: 'kid', cls: 'Karate White Belt', time: 'Tue 6:30 pm', sent: false };
+const state = { age: 'kid', cls: '', time: '', sent: false };
 const $ = (id) => document.getElementById(id);
 function button(label, on, css, pick) {
 const b = document.createElement('button');
@@ -24,7 +24,7 @@ document.querySelectorAll(box + ' button')[at].focus();
 return b;
 }
 function render() {
-$('ages').replaceChildren(...L.map(([k, label]) => { const on = state.age === k; return button(label, on, 'flex: 1 1 130px; min-height: 56px; border: 2px solid #ffffff; margin: 0 -2px -2px 0; font: 700 17px Archivo, Arial, sans-serif; cursor: pointer; background: ' + (on ? '#399be1' : '#0b0b0c') + '; color: ' + (on ? '#0b0b0c' : '#ffffff'), () => { state.age = k; [state.cls, state.time] = D[k][0]; }); }));
+$('ages').replaceChildren(...L.map(([k, label]) => { const on = state.age === k; return button(label, on, 'flex: 1 1 130px; min-height: 56px; border: 2px solid #ffffff; margin: 0 -2px -2px 0; font: 700 17px Archivo, Arial, sans-serif; cursor: pointer; background: ' + (on ? '#399be1' : '#0b0b0c') + '; color: ' + (on ? '#0b0b0c' : '#ffffff'), () => { state.age = k; state.cls = state.time = ''; }); }));
 $('classes').replaceChildren(...D[state.age].map(([name, ...times]) => {
 const row = document.createElement('div'), h = document.createElement('h3'), list = document.createElement('div');
 row.style.cssText = 'display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; padding: 20px 0; border-top: 1px solid #55585c';
@@ -33,8 +33,9 @@ list.style.cssText = 'flex: 2.4 1 420px; min-width: 0; display: flex; flex-wrap:
 list.append(...times.map((t) => { const on = state.cls === name && state.time === t; return button(t, on, 'min-height: 52px; padding: 6px 14px; border: 0; cursor: pointer; font: 600 16px/1.2 Archivo, Arial, sans-serif; text-align: left; color: #0b0b0c; background: ' + (on ? '#399be1' : '#ffffff'), () => { state.cls = name; state.time = t; }); }));
 row.append(h, list); return row;
 }));
-document.querySelectorAll('[data-choice]').forEach((e) => { e.textContent = state.cls + ', ' + state.time.replace(/ /g, '\u00a0'); });
-document.querySelector('[data-class]').value = state.cls + ', ' + state.time;
+document.querySelectorAll('[data-choice]').forEach((e) => { e.textContent = state.cls ? state.cls + ', ' + state.time.replace(/ /g, '\u00a0') : 'Tap a time above, or we’ll help you choose'; });
+const request = state.cls ? state.cls + ', ' + state.time : 'Help me choose, ' + L.find((x) => x[0] === state.age)[1];
+document.querySelector('[data-class]').value = request; document.querySelector('[data-request]').textContent = request;
 $('sent').hidden = !state.sent; $('request').hidden = state.sent;
 }
 $('request').addEventListener('submit', (e) => { e.preventDefault(); state.sent = true; render(); });
