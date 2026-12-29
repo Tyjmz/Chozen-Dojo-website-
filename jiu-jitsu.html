@@ -34,20 +34,6 @@
     "latitude": 34.101849,
     "longitude": -117.794891
    },
-   "openingHoursSpecification": [
-    {
-     "@type": "OpeningHoursSpecification",
-     "dayOfWeek": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday"
-     ],
-     "opens": "09:00",
-     "closes": "20:00"
-    }
-   ],
    "founder": {
     "@type": "Person",
     "name": "Danny Trujillo",
@@ -139,22 +125,35 @@
 <body>
 <div style="font-family: Archivo, Arial, sans-serif; font-size: 17px; line-height: 1.5; color: #0b0b0c; background: #ffffff; overflow-x: clip">
 
-<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding: 12px clamp(16px, 4vw, 56px)">
-<a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto">
-<img src="images/logo.png" alt="Chozen Martial Arts Academy logo" style="width: 60px; height: 60px; border-radius: 50%">
+<a class="skip" href="#main">Skip to the page</a>
+<header style="position: relative; display: flex; align-items: center; gap: 10px 22px; padding: 12px clamp(16px, 4vw, 56px)">
+<a class="brand" href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto">
+<img src="images/logo.png" alt="Chozen Martial Arts Academy home" style="width: 60px; height: 60px; border-radius: 50%">
 <span style="font-weight: 800; font-stretch: 112%; line-height: 1.1; font-size: 18px">Chozen Martial<br>Arts Academy</span>
 </a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 22px; font-weight: 600; font-size: 16px">
-<a href="index.html" style="text-decoration: none; padding: 11px 0">Home</a>
-<a href="#pick" style="text-decoration: none; padding: 11px 0">Class times</a>
-<a href="#class" style="text-decoration: none; padding: 11px 0">First class</a>
-<a href="#kids" style="text-decoration: none; padding: 11px 0">Kids</a>
-<a href="#questions" style="text-decoration: none; padding: 11px 0">Questions</a>
-<a href="tel:909-599-7511" style="padding: 11px 0; text-underline-offset: 4px">(909) 599-7511</a>
+<nav class="nav" aria-label="Main" style="display: flex; gap: 0 22px; font-weight: 600; font-size: 16px">
+<a href="kids-karate.html">Kids karate</a>
+<a href="jiu-jitsu.html" aria-current="page">Jiu Jitsu</a>
+<a href="krav-maga.html">Krav Maga</a>
+<a href="index.html#schedule">Schedule</a>
+<a href="about.html">About</a>
+<a href="pro-shop.html">Pro shop</a>
+<a href="contact.html">Contact</a>
+<a href="tel:909-599-7511" style="text-decoration: underline; text-underline-offset: 4px">(909) 599-7511</a>
 </nav>
+<a class="callm" href="tel:909-599-7511" aria-label="Call (909) 599-7511">Call</a>
+<details class="mnu"><summary>Menu</summary><nav aria-label="Menu">
+<a href="index.html">Home</a>
+<a href="kids-karate.html">Kids karate</a>
+<a href="jiu-jitsu.html" aria-current="page">Jiu Jitsu</a>
+<a href="krav-maga.html">Krav Maga</a>
+<a href="index.html#schedule">Schedule</a>
+<a href="about.html">About</a>
+<a href="pro-shop.html">Pro shop</a>
+<a href="contact.html">Contact</a>
+</nav></details>
 </header>
-
-<main>
+<main id="main">
 <section style="display: flex; flex-wrap: wrap; align-items: stretch; background: #0b0b0c; color: #ffffff">
 <div style="flex: 1 1 420px; min-width: 0; box-sizing: border-box; padding: clamp(48px, 7vw, 104px) clamp(16px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 22px">
 <h1 style="margin: 0; font-weight: 850; font-stretch: 116%; font-size: clamp(42px, 5.2vw, 74px); line-height: 0.99; letter-spacing: -0.02em">Brazilian Jiu Jitsu in La&nbsp;Verne</h1>
@@ -178,7 +177,7 @@
 <div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center; align-items: center; box-sizing: border-box; padding: 40px 24px 56px">
 <div style="position: relative; width: 100%; max-width: 560px">
 <div aria-hidden="true" style="position: absolute; left: 12%; top: 10%; width: 78%; aspect-ratio: 1; border-radius: 50%; background: #399be1"></div>
-<img src="images/jiujitsu-silhouette.png" alt="Black silhouette of one student controlling another from the ground, with a blue belt" style="position: relative; display: block; width: 100%; height: auto">
+<img loading="lazy" src="images/jiujitsu-silhouette.png" alt="Black silhouette of one student controlling another from the ground, with a blue belt" style="position: relative; display: block; width: 100%; height: auto">
 </div>
 </div>
 </section>
@@ -188,10 +187,10 @@
 <p style="margin: 14px 0 30px; max-width: 52ch">Beginners are welcome. Tap the day and time that works for you.</p>
 <div id="classes" style="display: flex; flex-wrap: wrap; gap: 32px clamp(28px, 4vw, 64px)"></div>
 <div style="margin-top: 36px; background: #0b0b0c; color: #ffffff; padding: clamp(22px, 3vw, 40px)">
-<p id="sent" role="status" hidden style="margin: 0; font-size: 22px; font-weight: 700">This is a mock, so nothing was sent. On the real site, the school would now have this class request: <span data-choice></span>.</p>
+<p id="sent" role="status" hidden style="margin: 0; font-size: 22px; font-weight: 700">This is a mock, so nothing was sent. On the real site, the school would now have this class request: <span data-request></span>.</p>
 <form id="request" style="display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: flex-end">
 <div style="flex: 1 1 100%; min-width: 0">
-<div style="font-weight: 600">Two weeks for $19.97, starting with</div>
+<div style="font-weight: 600">Two weeks for $19.97</div>
 <div aria-live="polite" style="font-weight: 800; font-size: clamp(23px, 2.3vw, 31px); line-height: 1.12; margin-top: 4px" data-choice></div>
 </div>
 <input type="hidden" name="class" data-class>
@@ -202,13 +201,13 @@
 <input id="kok" name="text_consent" type="checkbox" value="yes" style="flex: none; width: 26px; height: 26px; margin: 0; accent-color: #399be1">
 <span style="max-width: 62ch"><label for="kok">Yes, Chozen Martial Arts Academy can text me about classes and offers. Standard rates may apply. Reply STOP to opt out. You can leave this unchecked and still sign up.</label> <a href="https://chozendojo.com/privacy" style="color: #ffffff">Privacy policy</a> and <a href="https://chozendojo.com/terms" style="color: #ffffff">terms</a>.</span>
 </div>
-<button type="submit" style="flex: 0 1 auto; height: 52px; border: 0; background: #399be1; color: #0b0b0c; font: 700 17px Archivo, Arial, sans-serif; padding: 0 24px; cursor: pointer">Request this class</button>
+<button type="submit" style="flex: 0 1 auto; height: 52px; border: 0; background: #399be1; color: #0b0b0c; font: 700 17px Archivo, Arial, sans-serif; padding: 0 24px; cursor: pointer">Send my request</button>
 </form>
 </div>
 </section>
 
 <section style="display: flex; flex-wrap: wrap; align-items: stretch; background: #eef1f3">
-<img src="images/women.jpg" alt="Two smiling women in blue Jiu Jitsu uniforms sitting together on the mat" style="flex: 1 1 420px; min-width: 0; width: 100%; min-height: 340px; max-height: 640px; object-fit: cover; object-position: 50% 60%; display: block">
+<img loading="lazy" src="images/women.jpg" alt="Two smiling women in blue Jiu Jitsu uniforms sitting together on the mat" style="flex: 1 1 420px; min-width: 0; width: 100%; min-height: 340px; max-height: 640px; object-fit: cover; object-position: 50% 60%; display: block">
 <div style="flex: 1 1 420px; min-width: 0; box-sizing: border-box; padding: clamp(48px, 7vw, 104px) clamp(16px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; gap: 18px">
 <h2 style="margin: 0; font-weight: 800; font-stretch: 114%; font-size: clamp(32px, 3.6vw, 50px); line-height: 1.02; letter-spacing: -0.015em">Women and men train together</h2>
 <p style="margin: 0; font-size: 19px; max-width: 44ch">Many of our classes have as many women as men. Come at any age or fitness level and work at your own pace.</p>
@@ -222,7 +221,7 @@
 <p style="margin: 0; font-size: 19px; max-width: 40ch">Kids Jiu Jitsu is on the schedule four days a week: Monday, Wednesday, Friday and Saturday.</p>
 <a href="kids-karate.html" style="font-weight: 700; padding: 10px 0; text-underline-offset: 5px">See kids karate too</a>
 </div>
-<img src="images/kidsbjj.jpg" alt="Young students in Jiu Jitsu uniforms sitting on the mat, watching a pair grapple" style="flex: 1.7 1 440px; min-width: 0; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+<img loading="lazy" src="images/kidsbjj.jpg" alt="Young students in Jiu Jitsu uniforms sitting on the mat, watching a pair grapple" style="flex: 1.7 1 440px; min-width: 0; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
 </section>
 
 <section id="questions" style="padding: clamp(48px, 7vw, 104px) clamp(16px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 28px clamp(32px, 6vw, 96px)">
@@ -244,9 +243,9 @@
 <div style="flex: 1.6 1 340px; min-width: 0">
 <div style="font-weight: 800; font-stretch: 112%; font-size: clamp(26px, 2.7vw, 36px); line-height: 1.08">670 Arrow Highway<br>La Verne, CA 91750</div>
 <a href="https://maps.app.goo.gl/9mHs39N4xUsc3eZ88" style="display: inline-block; color: #ffffff; padding: 12px 0; font-weight: 600; text-underline-offset: 5px">Get directions</a>
-<p style="margin: 10px 0 0">Monday to Friday, 9:00 am to 8:00 pm<br>Saturday classes from 9:00 am</p>
+<p style="margin: 10px 0 0">Monday to Saturday from 9:00 am<br>Evening classes on weekdays</p>
 </div>
-<nav aria-label="Pages" style="flex: 0.7 1 130px; display: flex; flex-direction: column"><a href="index.html" style="color: #ffffff; padding: 10px 0">Home</a><a href="kids-karate.html" style="color: #ffffff; padding: 10px 0">Kids karate</a><a href="jiu-jitsu.html" style="color: #ffffff; padding: 10px 0">Jiu Jitsu</a><a href="krav-maga.html" style="color: #ffffff; padding: 10px 0">Krav Maga</a><a href="about.html" style="color: #ffffff; padding: 10px 0">About</a><a href="contact.html" style="color: #ffffff; padding: 10px 0">Contact</a></nav>
+<nav aria-label="Pages" style="flex: 0.7 1 130px; display: flex; flex-direction: column"><a href="index.html" style="color: #ffffff; padding: 10px 0">Home</a><a href="kids-karate.html" style="color: #ffffff; padding: 10px 0">Kids karate</a><a href="jiu-jitsu.html" style="color: #ffffff; padding: 10px 0">Jiu Jitsu</a><a href="krav-maga.html" style="color: #ffffff; padding: 10px 0">Krav Maga</a><a href="about.html" style="color: #ffffff; padding: 10px 0">About</a><a href="pro-shop.html" style="color: #ffffff; padding: 10px 0">Pro shop</a><a href="contact.html" style="color: #ffffff; padding: 10px 0">Contact</a></nav>
 <div style="flex: 1.2 1 230px; display: flex; flex-direction: column"><a href="tel:909-599-7511" style="color: #ffffff; padding: 10px 0">(909) 599-7511</a><a href="mailto:chozenshihan@gmail.com" style="color: #ffffff; padding: 10px 0; overflow-wrap: anywhere">chozenshihan@gmail.com</a><a href="https://www.instagram.com/chozenmartialartslv" style="color: #ffffff; padding: 10px 0">Instagram</a><a href="https://www.facebook.com/ChozenMartialArtsAcademy" style="color: #ffffff; padding: 10px 0">Facebook</a></div>
 <div style="flex: 1 1 170px; display: flex; flex-direction: column"><a href="https://chozendojo.com/privacy" style="color: #ffffff; padding: 10px 0">Privacy policy</a><a href="https://chozendojo.com/terms" style="color: #ffffff; padding: 10px 0">Terms</a><span style="padding: 10px 0; color: #c3c7cb">Design mock, December 2026</span></div>
 </footer>

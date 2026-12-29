@@ -4,7 +4,7 @@ const C = [
 ['Adult Jiu Jitsu', 'Beginners and experienced students train together.', 'Mon 6:30 pm', 'Tue 8:00 pm', 'Wed 7:00 pm', 'Fri 7:00 pm', 'Sat 10:00 am'],
 ['Kids Jiu Jitsu', 'A separate class for younger students.', 'Mon 4:00 pm', 'Wed 5:00 pm', 'Fri 5:00 pm', 'Sat 10:00 am']
 ];
-const state = { cls: 'Adult Jiu Jitsu', time: 'Mon 6:30 pm', sent: false };
+const state = { cls: '', time: '', sent: false };
 const $ = (id) => document.getElementById(id);
 const make = (tag, css, text) => { const e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e; };
 function render() {
@@ -17,11 +17,12 @@ b.type = 'button'; b.setAttribute('aria-pressed', on);
 b.addEventListener('click', () => { state.cls = name; state.time = t; state.sent = false; render(); $('classes').querySelector('[aria-pressed=true]').focus(); });
 return b;
 }));
-box.append(make('h3', 'margin: 0; font-weight: 800; font-stretch: 112%; font-size: 27px; line-height: 1.1', name), make('p', 'margin: 8px 0 16px; min-height: 3em', who), list);
+box.append(make('h3', 'margin: 0; font-weight: 800; font-stretch: 112%; font-size: 27px; line-height: 1.1', name), make('p', 'margin: 8px 0 16px', who), list);
 return box;
 }));
-document.querySelectorAll('[data-choice]').forEach((e) => { e.textContent = state.cls + ', ' + state.time.replace(/ /g, '\u00a0'); });
-document.querySelector('[data-class]').value = state.cls + ', ' + state.time;
+document.querySelectorAll('[data-choice]').forEach((e) => { e.textContent = state.cls ? state.cls + ', ' + state.time.replace(/ /g, '\u00a0') : 'Tap a time above, or we’ll help you choose'; });
+const request = state.cls ? state.cls + ', ' + state.time : 'Help me choose, Jiu Jitsu';
+document.querySelector('[data-class]').value = request; document.querySelector('[data-request]').textContent = request;
 $('sent').hidden = !state.sent; $('request').hidden = state.sent;
 }
 $('request').addEventListener('submit', (e) => { e.preventDefault(); state.sent = true; render(); });

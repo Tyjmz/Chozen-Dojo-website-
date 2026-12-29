@@ -5,7 +5,7 @@ const C = [
 ['Karate White Belt', 'Ages 7 and up with no experience.', 'Mon 3:20 pm', 'Tue 6:30 pm', 'Wed 6:30 pm', 'Thu 4:00 pm', 'Sat 10:00 am'],
 ['Kids Jiu Jitsu', 'Ground control and leverage instead of kicks and punches.', 'Mon 4:00 pm', 'Wed 5:00 pm', 'Fri 5:00 pm', 'Sat 10:00 am']
 ];
-const state = { cls: 'Karate White Belt', time: 'Tue 6:30 pm', sent: false };
+const state = { cls: '', time: '', sent: false };
 const $ = (id) => document.getElementById(id);
 const make = (tag, css, text) => { const e = document.createElement(tag); e.style.cssText = css; if (text) e.textContent = text; return e; };
 function render() {
@@ -21,8 +21,9 @@ return b;
 box.append(make('h3', 'margin: 0; font-weight: 800; font-stretch: 112%; font-size: 27px; line-height: 1.1', name), make('p', 'margin: 8px 0 16px; min-height: 3em', who), list);
 return box;
 }));
-document.querySelectorAll('[data-choice]').forEach((e) => { e.textContent = state.cls + ', ' + state.time.replace(/ /g, '\u00a0'); });
-document.querySelector('[data-class]').value = state.cls + ', ' + state.time;
+document.querySelectorAll('[data-choice]').forEach((e) => { e.textContent = state.cls ? state.cls + ', ' + state.time.replace(/ /g, '\u00a0') : 'Tap a time above, or we’ll help you choose'; });
+const request = state.cls ? state.cls + ', ' + state.time : 'Help me choose, kids classes';
+document.querySelector('[data-class]').value = request; document.querySelector('[data-request]').textContent = request;
 $('sent').hidden = !state.sent; $('request').hidden = state.sent;
 }
 $('request').addEventListener('submit', (e) => { e.preventDefault(); state.sent = true; render(); });

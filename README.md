@@ -2,7 +2,7 @@
 Website for the Karate school Chozen martial arts academy. Located in La Verne California. 
 
 
-A design mock of a new homepage. It is not the school's live site, and the class request form sends nothing.
+A design mock of the new website. It is not the school's live site, and the forms send nothing.
 
 Open `index.html` in a browser to view it. There is nothing to install or build.
 
@@ -11,6 +11,7 @@ Open `index.html` in a browser to view it. There is nothing to install or build.
 - `jiu-jitsu.html` and `jiu-jitsu.js`: the Jiu Jitsu page and its class picker
 - `krav-maga.html` and `krav-maga.js`: the Krav Maga page and its class picker
 - `about.html`: Danny’s story and the team (instructor details still needed)
+- `pro-shop.html`: gear by class, with a slot for the online store link (store link and gear list still needed)
 - `contact.html` and `contact.js`: address, hours and a message form
 - `site.css`: shared styles
 - `kick.js`: the opening animation that ends as the logo
