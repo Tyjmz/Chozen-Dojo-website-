@@ -1,0 +1,5 @@
+body{margin:0;background:#fff}
+a{color:#0b0b0c}a:hover{color:#0b5c97}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #0b0b0c;outline-offset:3px}
+summary::-webkit-details-marker{display:none}
+[hidden]{display:none!important}
